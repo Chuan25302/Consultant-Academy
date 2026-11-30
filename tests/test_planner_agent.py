@@ -229,3 +229,30 @@ def test_planner_agent_tag_for_cost_tracking():
     agent.generate(SAMPLE_CALENDAR, num_weeks=1)
     _, kwargs = agent.gemini.generate.call_args
     assert kwargs["agent_tag"] == "planner"
+
+
+
+def test_generate_on_monday_when_last_date_was_saturday_starts_today():
+    """Regression: when last_date was Sat 2026-11-28 and today is Mon 2026-11-30,
+    Planner must start from 2026-11-30 (today), not skip to 2026-12-07."""
+    from unittest.mock import patch
+
+    agent = _make_agent()
+    cal = "- **2026-11-28**: RECAP | สรุปสัปดาห์ | General | recap\n"
+    fake_output = "\n".join([
+        "### Week 49",
+        "- **2026-11-30**: TECHNICAL | Chiller | General | k | cluster=c | level=1",
+        "- **2026-12-01**: INDUSTRY | Hotel | General | k | cluster=c | level=1",
+        "- **2026-12-02**: FRAMEWORK | 5W1H | General | k | cluster=c | level=1",
+        "- **2026-12-03**: SOFTSKILL | BANT | General | k | cluster=c | level=1",
+        "- **2026-12-04**: SUSTAINABILITY | Scope | General | k | cluster=c | level=1",
+        "- **2026-12-05**: RECAP | สรุปสัปดาห์ | General | recap",
+    ])
+    agent.gemini.generate.return_value = fake_output
+    with patch("src.agents.planner_agent.now_bangkok",
+               return_value=datetime(2026, 11, 30, 7, 46)):
+        out = agent.generate(cal, num_weeks=1)
+    assert out is not None
+    prompt = agent.gemini.generate.call_args[0][0]
+    assert "2026-11-30" in prompt
+    assert "2026-12-07" not in prompt

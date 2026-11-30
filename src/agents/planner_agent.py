@@ -181,9 +181,17 @@ class CalendarPlannerAgent:
                  num_weeks: int = DEFAULT_NEW_WEEKS) -> str | None:
         last_date = self.find_last_date(calendar_text)
         today = now_bangkok()
-        # If calendar is empty or all dates are in the past → start from next Monday
+        # If calendar is empty or all dates are in the past → start from this
+        # week's Monday (if Mon–Fri and past last_date) so today isn't skipped,
+        # or next Monday if it's already the weekend.
         if not last_date or last_date.date() < today.date():
-            start = self._next_monday(today)
+            this_monday = today - timedelta(days=today.weekday())
+            if today.weekday() <= 4 and (
+                not last_date or this_monday.date() > last_date.date()
+            ):
+                start = this_monday
+            else:
+                start = self._next_monday(today)
             logger.info(f"📅 Calendar last date is in the past ({last_date}) — starting from {start.date()}")
         else:
             start = self._next_monday(last_date)
