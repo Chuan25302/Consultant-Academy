@@ -75,16 +75,16 @@ jobs:
           EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
           EMAIL_RECIPIENTS: ${{ secrets.EMAIL_RECIPIENTS }}
           SITE_BASE_URL: ${{ secrets.SITE_BASE_URL }}
-          GEMINI_MODEL: gemini-3.8-flash
+          GEMINI_MODEL: gemini-3.5-flash-lite
           GEMINI_MODEL_RESEARCH: gemini-3.8-flash
           GEMINI_MODEL_EXPERT: gemini-4-hydrogen
-          GEMINI_MODEL_INDUSTRY: gemini-3.8-flash
+          GEMINI_MODEL_INDUSTRY: gemini-3.5-flash-lite
           GEMINI_MODEL_FACTCHECKER: gemini-4-hydrogen
-          GEMINI_MODEL_TRANSLATOR: gemini-3.8-flash
-          GEMINI_MODEL_EDITOR: gemini-3.8-flash
-          GEMINI_MODEL_SUSTAINABILITY: gemini-3.8-flash
-          GEMINI_MODEL_PLANNER: gemini-3.8-flash
-          GEMINI_MODEL_RECAP: gemini-3.8-flash
+          GEMINI_MODEL_TRANSLATOR: gemini-helium
+          GEMINI_MODEL_EDITOR: gemini-3.5-flash-lite
+          GEMINI_MODEL_SUSTAINABILITY: gemini-3.5-flash-lite
+          GEMINI_MODEL_PLANNER: gemini-3.5-flash-lite
+          GEMINI_MODEL_RECAP: gemini-3.5-flash-lite
           IMAGE_MODEL: gemini-3.1-flash-image
         # bash + pipefail so `| tee` keeps main.py's exit code (sh has no pipefail).
         shell: bash
